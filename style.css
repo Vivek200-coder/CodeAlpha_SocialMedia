@@ -1,0 +1,128 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a1a; }
+
+  /* AUTH */
+  .auth-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem; }
+  .auth-box { background: white; border-radius: 20px; padding: 2.5rem; width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+  .auth-logo { text-align: center; margin-bottom: 2rem; }
+  .auth-logo .logo-icon { font-size: 2.5rem; }
+  .auth-logo h1 { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .auth-logo p { color: #888; font-size: 0.85rem; margin-top: 4px; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #555; margin-bottom: 5px; }
+  .form-group input, .form-group textarea { width: 100%; padding: 10px 14px; border: 1.5px solid #e8e8e8; border-radius: 10px; font-size: 0.9rem; outline: none; font-family: inherit; }
+  .form-group input:focus, .form-group textarea:focus { border-color: #667eea; }
+  .auth-btn { width: 100%; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 12px; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 0.5rem; }
+  .auth-switch { text-align: center; margin-top: 1.2rem; font-size: 0.85rem; color: #888; }
+  .auth-switch a { color: #667eea; cursor: pointer; font-weight: 600; }
+  .avatar-pick { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .avatar-opt { font-size: 1.6rem; cursor: pointer; padding: 6px; border-radius: 50%; border: 2px solid transparent; }
+  .avatar-opt.selected { border-color: #667eea; background: #f0f0ff; }
+
+  /* MAIN LAYOUT */
+  .app { display: none; min-height: 100vh; }
+  .app.show { display: block; }
+  .topbar { background: white; border-bottom: 1px solid #e8e8e8; padding: 0 1.5rem; height: 56px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .topbar-brand { font-size: 1.2rem; font-weight: 800; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .topbar-right { display: flex; align-items: center; gap: 1rem; }
+  .notif-btn { position: relative; background: none; border: none; font-size: 1.3rem; cursor: pointer; }
+  .notif-badge { position: absolute; top: -4px; right: -4px; background: #ff4757; color: white; font-size: 9px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .logout-btn { background: #f5f5f5; border: none; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; color: #555; }
+
+  .layout { display: grid; grid-template-columns: 250px 1fr 280px; gap: 1.5rem; max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+
+  /* SIDEBAR */
+  .sidebar { position: sticky; top: 72px; height: fit-content; }
+  .profile-card { background: white; border-radius: 16px; padding: 1.5rem; text-align: center; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .profile-avatar { font-size: 3.5rem; margin-bottom: 0.5rem; }
+  .profile-name { font-weight: 700; font-size: 1rem; }
+  .profile-handle { color: #888; font-size: 0.8rem; }
+  .profile-stats { display: flex; justify-content: space-around; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #f0f0f0; }
+  .stat-item { text-align: center; }
+  .stat-num { font-weight: 700; font-size: 1rem; }
+  .stat-label { color: #888; font-size: 0.7rem; }
+  .nav-menu { background: white; border-radius: 16px; padding: 0.8rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; color: #555; transition: background 0.15s; }
+  .nav-item:hover, .nav-item.active { background: #f0f0ff; color: #667eea; font-weight: 600; }
+  .nav-item span:first-child { font-size: 1.2rem; }
+
+  /* FEED */
+  .create-post { background: white; border-radius: 16px; padding: 1.2rem; margin-bottom: 1.2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .post-input-row { display: flex; gap: 10px; align-items: flex-start; }
+  .post-avatar { font-size: 2rem; flex-shrink: 0; }
+  .post-textarea { flex: 1; border: 1.5px solid #e8e8e8; border-radius: 12px; padding: 10px 14px; font-size: 0.9rem; font-family: inherit; resize: none; outline: none; min-height: 80px; }
+  .post-textarea:focus { border-color: #667eea; }
+  .post-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-left: 42px; }
+  .post-emojis { display: flex; gap: 6px; }
+  .emoji-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; padding: 4px; border-radius: 50%; transition: background 0.15s; }
+  .emoji-btn:hover { background: #f0f0f0; }
+  .post-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 8px 22px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+
+  .post-card { background: white; border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  .post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .post-user-avatar { font-size: 2rem; cursor: pointer; }
+  .post-user-info { flex: 1; }
+  .post-user-name { font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+  .post-user-name:hover { color: #667eea; }
+  .post-meta { font-size: 0.75rem; color: #aaa; }
+  .follow-tag { font-size: 0.7rem; background: #f0f0ff; color: #667eea; padding: 2px 10px; border-radius: 20px; font-weight: 600; cursor: pointer; }
+  .post-text { font-size: 0.92rem; line-height: 1.6; margin-bottom: 1rem; }
+  .post-image { width: 100%; border-radius: 12px; margin-bottom: 1rem; font-size: 4rem; background: linear-gradient(135deg, #f5f7ff, #e8eaff); height: 200px; display: flex; align-items: center; justify-content: center; border: none; }
+  .post-stats { display: flex; gap: 1.5rem; padding: 0.8rem 0; border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0; margin-bottom: 0.8rem; }
+  .post-stat { color: #888; font-size: 0.8rem; }
+  .post-btns { display: flex; gap: 0.5rem; }
+  .action-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px; border: none; border-radius: 8px; background: none; cursor: pointer; font-size: 0.82rem; color: #666; font-weight: 500; transition: background 0.15s; }
+  .action-btn:hover { background: #f5f5f5; }
+  .action-btn.liked { color: #ff4757; }
+  .action-btn.liked svg { fill: #ff4757; }
+  .comments-section { margin-top: 1rem; border-top: 1px solid #f0f0f0; padding-top: 1rem; display: none; }
+  .comments-section.open { display: block; }
+  .comment { display: flex; gap: 8px; margin-bottom: 10px; }
+  .comment-avatar { font-size: 1.3rem; flex-shrink: 0; }
+  .comment-bubble { background: #f5f5f5; border-radius: 12px; padding: 8px 12px; flex: 1; }
+  .comment-user { font-weight: 700; font-size: 0.8rem; }
+  .comment-text { font-size: 0.85rem; color: #333; }
+  .comment-input-row { display: flex; gap: 8px; margin-top: 10px; }
+  .comment-input { flex: 1; border: 1.5px solid #e8e8e8; border-radius: 20px; padding: 7px 14px; font-size: 0.85rem; outline: none; font-family: inherit; }
+  .comment-input:focus { border-color: #667eea; }
+  .comment-send { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 7px 16px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+
+  /* RIGHT SIDEBAR */
+  .right-panel { position: sticky; top: 72px; height: fit-content; }
+  .panel-card { background: white; border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .panel-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem; color: #333; }
+  .suggest-user { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .suggest-avatar { font-size: 1.8rem; }
+  .suggest-info { flex: 1; }
+  .suggest-name { font-weight: 600; font-size: 0.85rem; }
+  .suggest-mutual { font-size: 0.75rem; color: #888; }
+  .follow-btn { background: #f0f0ff; color: #667eea; border: none; padding: 5px 14px; border-radius: 20px; cursor: pointer; font-size: 0.78rem; font-weight: 700; }
+  .follow-btn.following { background: #667eea; color: white; }
+  .trending-item { padding: 8px 0; border-bottom: 1px solid #f5f5f5; }
+  .trending-tag { font-weight: 700; font-size: 0.85rem; color: #667eea; cursor: pointer; }
+  .trending-count { font-size: 0.75rem; color: #aaa; }
+
+  /* PROFILE PAGE */
+  .profile-page { display: none; }
+  .profile-page.show { display: block; }
+  .profile-cover { height: 180px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 0 0 0 0; }
+  .profile-header { background: white; padding: 0 2rem 1.5rem; border-bottom: 1px solid #eee; }
+  .profile-big-avatar { font-size: 5rem; margin-top: -2rem; display: inline-block; }
+  .profile-header-info { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 0.5rem; }
+  .profile-header-name { font-size: 1.3rem; font-weight: 800; }
+  .profile-bio { color: #666; font-size: 0.85rem; margin: 4px 0; }
+  .profile-stats-row { display: flex; gap: 2rem; margin-top: 1rem; }
+  .profile-stat { text-align: left; }
+  .profile-stat strong { display: block; font-size: 1.1rem; }
+  .profile-stat span { font-size: 0.8rem; color: #888; }
+  .follow-profile-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 9px 24px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 0.9rem; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px); background: #1a1a2e; color: white; padding: 10px 24px; border-radius: 30px; font-size: 0.85rem; opacity: 0; transition: all 0.3s; z-index: 999; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media(max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar, .right-panel { display: none; }
+  }
